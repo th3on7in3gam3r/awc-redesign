@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FEATURED_HOME_EVENT } from '../constants';
+import { fetchVaultEvents, pickFeaturedEvent } from '../services/vaultEventsService';
 
 interface TimeLeft {
   days: number;
@@ -32,7 +33,23 @@ const TimeUnit: React.FC<{ value: number; label: string }> = ({ value, label }) 
 );
 
 const EventCountdown: React.FC = () => {
-  const event = FEATURED_HOME_EVENT;
+  // Start from the built-in copy, then switch to the live Vault calendar event
+  // (the same record the Events page shows) so date, time and RSVP always agree.
+  const [event, setEvent] = useState({ ...FEATURED_HOME_EVENT, signupUrl: FEATURED_HOME_EVENT.signupUrl as string | undefined });
+  useEffect(() => {
+    let active = true;
+    fetchVaultEvents()
+      .then((events) => {
+        const live = active ? pickFeaturedEvent(events, FEATURED_HOME_EVENT.matchTitle) : null;
+        if (live) setEvent((prev) => ({ ...prev, ...live }));
+      })
+      .catch(() => {
+        /* keep the built-in copy */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   const target = new Date(event.targetDate);
   const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(() => getTimeLeft(target));
 
@@ -96,15 +113,17 @@ const EventCountdown: React.FC = () => {
             Mark Your Calendar
             <i className="fa-solid fa-arrow-right text-[10px]"></i>
           </Link>
-          <a
-            href={event.signupUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-transparent border border-church-gold/50 text-church-gold hover:bg-church-gold hover:text-church-burgundy px-6 py-3 rounded-lg font-semibold text-[12px] tracking-wide transition-colors"
-          >
-            <i className="fa-solid fa-user-plus text-[10px]"></i>
-            Sign Up
-          </a>
+          {event.signupUrl ? (
+            <a
+              href={event.signupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-transparent border border-church-gold/50 text-church-gold hover:bg-church-gold hover:text-church-burgundy px-6 py-3 rounded-lg font-semibold text-[12px] tracking-wide transition-colors"
+            >
+              <i className="fa-solid fa-user-plus text-[10px]"></i>
+              Sign Up
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

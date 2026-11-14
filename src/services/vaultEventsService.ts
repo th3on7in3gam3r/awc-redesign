@@ -1,4 +1,5 @@
 import {
+  AWC_VAULT_URL,
   AWC_VAULT_EVENTS_API,
   AWC_VAULT_FELLOWSHIP_COOKOUT_URL,
   AWC_VAULT_THANKSGIVING_RSVP_URL,
@@ -20,6 +21,9 @@ export interface VaultEventRecord {
   end_time?: string | null;
   image_url?: string | null;
   created_at?: string | null;
+  /** RSVP settings straight from the Vault event (the source of truth for Sign Up links). */
+  rsvp_enabled?: boolean | null;
+  rsvp_url?: string | null;
 }
 
 function parseLocalDate(dateStr: string): Date {
@@ -44,7 +48,24 @@ function formatTimeRange(time?: string | null, endTime?: string | null): string 
   return endTime ? `${time} - ${endTime}` : time;
 }
 
+/** The Vault RSVP page for an event (same rule as AWC Chat event cards). */
+export function vaultRsvpUrl(event: Pick<VaultEventRecord, 'id' | 'rsvp_enabled' | 'rsvp_url'>): string | undefined {
+  if (event.rsvp_enabled !== true) return undefined;
+  const custom = String(event.rsvp_url || '').trim();
+  if (custom) {
+    if (/^https:\/\//i.test(custom)) return custom;
+    if (custom.startsWith('/#/')) return `${AWC_VAULT_URL}${custom}`;
+    if (custom.startsWith('#/')) return `${AWC_VAULT_URL}/${custom}`;
+    if (custom.startsWith('/')) return `${AWC_VAULT_URL}/#${custom}`;
+  }
+  return `${AWC_VAULT_URL}/#/events/${event.id}/rsvp`;
+}
+
 function resolveSignupUrl(event: VaultEventRecord): string | undefined {
+  // The Vault event's own RSVP setting wins, so every page links to the same sign-up.
+  if (typeof event.rsvp_enabled === 'boolean') return vaultRsvpUrl(event);
+
+  // Older Vault responses without RSVP fields: keep the previous guesses.
   if (event.id === 'a1b2c3d4-e5f6-4789-a012-202611221400') {
     return AWC_VAULT_THANKSGIVING_RSVP_URL;
   }
@@ -235,4 +256,48 @@ export function getCalendarDays(currentDate: Date): Date[] {
   }
 
   return days;
+}
+
+/** Homepage countdown fields for a calendar event. */
+export interface FeaturedEventDetails {
+  title: string;
+  targetDate: string;
+  displayDate: string;
+  time: string;
+  location: string;
+  signupUrl?: string;
+}
+
+/** "12:00 PM" / "7pm" / "14:30" → "HH:MM:00" (24h), or null. */
+export function startTime24(time?: string | null): string | null {
+  const m = String(time || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+  if (!m) return null;
+  let h = parseInt(m[1], 10);
+  const min = m[2] || '00';
+  const mer = (m[3] || '').toUpperCase();
+  if (mer === 'PM' && h < 12) h += 12;
+  if (mer === 'AM' && h === 12) h = 0;
+  if (h > 23) return null;
+  return `${String(h).padStart(2, '0')}:${min}:00`;
+}
+
+/**
+ * The upcoming calendar event to feature on the homepage: the first one whose
+ * title contains `matchTitle` (case-insensitive). Uses the same Vault record as
+ * the Events page, so date, time, location and RSVP always agree.
+ */
+export function pickFeaturedEvent(events: ChurchEvent[], matchTitle: string): FeaturedEventDetails | null {
+  const needle = matchTitle.trim().toLowerCase();
+  if (!needle) return null;
+  const hit = getPublicDisplayEvents(events).find((e) => e.title.toLowerCase().includes(needle));
+  if (!hit || !hit.eventDate) return null;
+  const start = startTime24(hit.time) || '12:00:00';
+  return {
+    title: hit.title,
+    targetDate: `${hit.eventDate}T${start}`,
+    displayDate: hit.date,
+    time: hit.time,
+    location: hit.location,
+    signupUrl: hit.signupUrl,
+  };
 }

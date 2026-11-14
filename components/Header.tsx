@@ -22,10 +22,19 @@ const Header: React.FC = () => {
 
   const leftNavItems = [
     { path: '/', label: 'Home' },
-    { path: '/ministries', label: 'Ministries' },
     { path: '/sermons', label: 'Sermons' },
     { path: '/events', label: 'Events' },
+    { path: '/contact', label: 'Contact' },
   ];
+
+  /** "About" dropdown: who we are, what we believe, who leads, where to serve. */
+  const aboutItems = [
+    { path: '/about', label: 'About Us' },
+    { path: '/beliefs', label: 'Our Beliefs' },
+    { path: '/leadership', label: 'Leadership' },
+    { path: '/ministries', label: 'Ministries' },
+  ];
+  const aboutActive = aboutItems.some((i) => location.pathname === i.path);
 
   const rightNavItems = [
     { path: '/giving', label: 'Give' },
@@ -34,7 +43,7 @@ const Header: React.FC = () => {
     { path: '/gallery', label: 'Gallery' },
   ];
 
-  const mobileNavItems = [...leftNavItems, ...rightNavItems];
+  const mobileNavItems = [leftNavItems[0], ...aboutItems, ...leftNavItems.slice(1), ...rightNavItems];
 
   const mobileLinkClass =
     'text-[12px] font-semibold uppercase tracking-[0.16em] text-center py-2.5 text-white/85 hover:text-church-gold';
@@ -56,7 +65,41 @@ const Header: React.FC = () => {
       <div className="max-w-[1400px] mx-auto px-5 lg:px-8">
         <div className="flex items-center justify-between h-[72px] gap-4">
           <div className="hidden lg:flex items-center justify-end gap-5 xl:gap-7 flex-1 min-w-0">
-            {leftNavItems.map((item) => (
+            {leftNavItems.slice(0, 1).map((item) => (
+              <NavLink key={item.path} to={item.path} end className={linkClass}>
+                {item.label}
+              </NavLink>
+            ))}
+            <div className="relative group">
+              <button
+                type="button"
+                className={`${linkClass({ isActive: aboutActive })} inline-flex items-center gap-1.5`}
+                aria-haspopup="true"
+              >
+                About
+                <i className="fa-solid fa-chevron-down text-[8px] opacity-60" aria-hidden="true"></i>
+              </button>
+              <div
+                className="invisible absolute left-1/2 top-full z-50 mt-2 w-48 -translate-x-1/2 rounded-lg border border-church-gold/25 bg-church-burgundy py-1.5 opacity-0 shadow-lg transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                role="menu"
+              >
+                {aboutItems.map((item) => (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    role="menuitem"
+                    className={({ isActive }) =>
+                      `block px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-white/5 ${
+                        isActive ? 'text-church-gold' : 'text-white/80 hover:text-church-gold'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+            {leftNavItems.slice(1).map((item) => (
               <NavLink key={item.path} to={item.path} className={linkClass}>
                 {item.label}
               </NavLink>
@@ -144,6 +187,7 @@ const Header: React.FC = () => {
             <NavLink
               key={item.path}
               to={item.path}
+              end={item.path === '/'}
               onClick={() => setIsMenuOpen(false)}
               className={mobileLinkClass}
             >

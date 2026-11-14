@@ -6,6 +6,16 @@ export const TAGLINE = "Where Everybody is Somebody";
 export const CONTRIBUTION_BOOK_URL = "https://awc-digital-contribution-book.onrender.com";
 export const CONTRIBUTION_BOOK_LABEL = "Contribution Book";
 
+/** One place for the church's contact details (Contact page, Footer, Visit). */
+export const CHURCH_CONTACT = {
+  street: '4 School St',
+  cityLine: 'Acton, MA 01720',
+  phoneDisplay: '+1 (508) 454-3599',
+  phoneHref: 'tel:+15084543599',
+  email: 'anointedworshipcenter@gmail.com',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=4+School+St%2C+Acton%2C+MA+01720',
+};
+
 export const SERVICE_TIMES = [
   { day: "Sundays", time: "10:00 AM", type: "Morning Worship" },
   { day: "Wednesdays", time: "7:00 PM", type: "Bible Study (Virtual)" },
@@ -200,12 +210,19 @@ export const FELLOWSHIP_COOKOUT = {
 export const AWC_VAULT_THANKSGIVING_RSVP_URL =
   `${AWC_VAULT_URL}/#/events/86ac9498-ee56-4c6a-baae-079832b0ea73/rsvp`;
 
+/**
+ * Homepage countdown. The live AWC Vault calendar event whose name contains
+ * `matchTitle` overrides these values (date, time, location, RSVP link), so the
+ * homepage always agrees with the Events page. These are only the fallback for
+ * when the Vault can't be reached — keep them in step with the Vault event.
+ */
 export const THANKSGIVING_DINNER = {
   title: 'AWC Grand Family Celebration 2026',
+  matchTitle: 'grand family celebration',
   eyebrow: 'Table of Thanksgiving',
-  targetDate: '2026-11-22T14:00:00',
-  displayDate: 'November 22, 2026',
-  time: '2:00 PM - 7:00 PM',
+  targetDate: '2026-12-06T12:00:00',
+  displayDate: 'December 6, 2026',
+  time: '12:00 PM - 7:00 PM',
   description: 'Join us for food, fellowship, and gratitude as we gather around the table together.',
   location: '2nd Floor Sanctuary, 4 School St, Acton, MA',
   signupUrl: AWC_VAULT_THANKSGIVING_RSVP_URL,

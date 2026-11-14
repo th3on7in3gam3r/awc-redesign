@@ -8,8 +8,11 @@ const Sitemap: React.FC = () => {
             links: [
                 { name: "Home", path: "/" },
                 { name: "About Us", path: "/about" },
+                { name: "Our Beliefs", path: "/beliefs" },
+                { name: "Leadership", path: "/leadership" },
                 { name: "Daily Devotional", path: "/daily-devotional" },
                 { name: "Plan A Visit", path: "/visit" },
+                { name: "Contact Us", path: "/contact" },
             ]
         },
         {
@@ -24,7 +27,9 @@ const Sitemap: React.FC = () => {
             title: "Fellowship",
             links: [
                 { name: "Events", path: "/events" },
-                { name: "Get Connected", path: "/fellowship" },
+                { name: "Get Connected", path: "/connect" },
+                { name: "AWC Connect App Help", path: "/connect/install" },
+                { name: "Fellowship", path: "/fellowship" },
                 { name: "AWC Store", path: "/store" },
                 { name: "Youth Collection", path: "/store/youth" },
             ]
@@ -67,7 +72,7 @@ const Sitemap: React.FC = () => {
                 </div>
 
                 <div className="mt-16 text-center">
-                    <p className="text-slate-400 text-sm">Can't find what you're looking for? <Link to="/visit" className="text-church-burgundy font-bold underline">Contact us directly</Link>.</p>
+                    <p className="text-slate-400 text-sm">Can't find what you're looking for? <Link to="/contact" className="text-church-burgundy font-bold underline">Contact us directly</Link>.</p>
                 </div>
             </div>
         </div>

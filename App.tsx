@@ -18,6 +18,11 @@ import { RoleGate } from './src/components/auth/RoleGate';
 import Home from './src/pages/public/Home';
 import About from './src/pages/public/About';
 import Ministries from './src/pages/public/Ministries';
+import Beliefs from './src/pages/public/Beliefs';
+import Leadership from './src/pages/public/Leadership';
+import Contact from './src/pages/public/Contact';
+import Connect from './src/pages/public/Connect';
+import ConnectInstall from './src/pages/public/ConnectInstall';
 import Sermons from './src/pages/public/Sermons';
 import Fellowship from './src/pages/public/Fellowship';
 import Events from './src/pages/public/Events';
@@ -84,7 +89,12 @@ const App: React.FC = () => {
           <Route element={<MainLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/beliefs" element={<Beliefs />} />
+            <Route path="/leadership" element={<Leadership />} />
             <Route path="/ministries" element={<Ministries />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/connect" element={<Connect />} />
+            <Route path="/connect/install" element={<ConnectInstall />} />
             <Route path="/sermons" element={<Sermons />} />
             <Route path="/events" element={<Events />} />
             <Route path="/events/fellowship-cookout/signup" element={<FellowshipCookoutSignup />} />

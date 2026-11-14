@@ -5,6 +5,7 @@ import GallerySection from '../../components/ui/GallerySection';
 import ConnectAppPromo from '../../components/ui/ConnectAppPromo';
 import { GivingModal } from '../../components/giving/GivingModal';
 import EventCountdown from '../../components/EventCountdown';
+import DailyInspiration from '../../components/ui/DailyInspiration';
 import { youtubeService, YouTubeVideo } from '../../services/youtubeService';
 
 const formatSermonDate = (dateStr?: string): string => {
@@ -333,9 +334,9 @@ const Home: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-church-burgundy serif mb-16">Discover Your Next Step</h2>
           <div className="grid md:grid-cols-3 gap-10 text-left">
             {[
-              { title: "I'm New Here", icon: "fa-user-plus", desc: "First time at AWC? We have something special for you." },
-              { title: "Get Connected", icon: "fa-users", desc: "Find your community in our small groups and ministries." },
-              { title: "Serve with Us", icon: "fa-heart", desc: "Discover how your unique talents can help build the Kingdom." }
+              { title: "I'm New Here", icon: "fa-user-plus", desc: "First time at AWC? We have something special for you.", to: "/visit" },
+              { title: "Get Connected", icon: "fa-users", desc: "Find your community in our small groups and ministries.", to: "/connect" },
+              { title: "Serve with Us", icon: "fa-heart", desc: "Discover how your unique talents can help build the Kingdom.", to: "/ministries" }
             ].map((step, i) => (
               <div key={i} className="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-shadow duration-500">
                 <div className="w-12 h-12 bg-church-gold/10 rounded-xl flex items-center justify-center text-church-gold text-xl mb-8">
@@ -343,9 +344,9 @@ const Home: React.FC = () => {
                 </div>
                 <h3 className="text-2xl font-bold text-church-burgundy mb-4">{step.title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed mb-8">{step.desc}</p>
-                <button className="text-church-gold font-bold uppercase tracking-widest text-[10px] flex items-center gap-2 hover:gap-4 transition-all">
+                <Link to={step.to} className="text-church-gold font-bold uppercase tracking-widest text-[10px] flex items-center gap-2 hover:gap-4 transition-all">
                   Start Here <i className="fa-solid fa-chevron-right text-[8px]"></i>
-                </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -356,38 +357,8 @@ const Home: React.FC = () => {
       <ConnectAppPromo />
 
       {/* Gallery Section */}
-      {/* Daily Inspiration Section */}
-      <section className="py-24 relative overflow-hidden bg-[#fafafa]">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-church-gold/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-church-burgundy/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
-
-        <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
-          <span className="text-church-gold font-bold uppercase tracking-[0.4em] text-[10px] block mb-6">Daily Inspiration</span>
-
-          <div className="mb-8">
-            <i className="fa-solid fa-quote-left text-4xl text-church-gold/20"></i>
-          </div>
-
-          <h2 className="text-3xl md:text-5xl font-serif italic text-church-burgundy leading-relaxed mb-8">
-            "But they that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."
-          </h2>
-
-          <div className="flex items-center justify-center gap-3 mb-12">
-            <div className="h-px w-12 bg-church-gold/30"></div>
-            <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Isaiah 40:31</p>
-            <div className="h-px w-12 bg-church-gold/30"></div>
-          </div>
-
-          <div className="flex justify-center gap-4">
-            <button className="bg-white border border-slate-200 hover:border-church-gold text-slate-600 hover:text-church-gold px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-sm hover:shadow-md flex items-center gap-2">
-              <i className="fa-solid fa-share-nodes"></i> Share
-            </button>
-            <Link to="/daily-devotional" className="bg-church-burgundy hover:bg-church-gold text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
-              <i className="fa-solid fa-book-open"></i> Read Devotional
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Daily Inspiration — today's devotional from AWC Vault */}
+      <DailyInspiration />
 
       {/* Recent Messages Section */}
       <section id="sermons-section" className="py-24 bg-white">

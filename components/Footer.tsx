@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { CHURCH_NAME, AWC_VAULT_LOGIN_URL, AWC_VAULT_MEMBER_SETUP_URL } from '../src/constants';
+import { CHURCH_NAME, AWC_VAULT_LOGIN_URL, AWC_VAULT_MEMBER_SETUP_URL, CHURCH_CONTACT } from '../src/constants';
 
 const Footer: React.FC = () => {
     const logoUrl = "/images/logo.png";
@@ -31,9 +31,12 @@ const Footer: React.FC = () => {
                     <div className="md:col-span-2 space-y-6">
                         <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-church-gold/60">Navigation</h4>
                         <ul className="text-xs space-y-3 text-gray-400">
-                            <li><Link to="/about" className="hover:text-white transition-colors cursor-pointer">Our Beliefs</Link></li>
+                            <li><Link to="/about" className="hover:text-white transition-colors cursor-pointer">About Us</Link></li>
+                            <li><Link to="/beliefs" className="hover:text-white transition-colors cursor-pointer">Our Beliefs</Link></li>
+                            <li><Link to="/leadership" className="hover:text-white transition-colors cursor-pointer">Leadership Team</Link></li>
+                            <li><Link to="/ministries" className="hover:text-white transition-colors cursor-pointer">Ministries</Link></li>
                             <li><Link to="/sermons" className="hover:text-white transition-colors cursor-pointer">Digital Sermons</Link></li>
-                            <li><Link to="/ministries" className="hover:text-white transition-colors cursor-pointer">Leadership Team</Link></li>
+                            <li><Link to="/contact" className="hover:text-white transition-colors cursor-pointer">Contact Us</Link></li>
                             <li><Link to="/store" className="hover:text-white transition-colors cursor-pointer">AWC Store</Link></li>
                             <li>
                                 <a
@@ -64,15 +67,15 @@ const Footer: React.FC = () => {
                         <div className="space-y-4 text-xs text-gray-400">
                             <div className="flex items-start gap-3">
                                 <i className="fa-solid fa-location-dot text-church-gold"></i>
-                                <span>4 School St<br />Acton, MA 01720</span>
+                                <a href={CHURCH_CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{CHURCH_CONTACT.street}<br />{CHURCH_CONTACT.cityLine}</a>
                             </div>
                             <div className="flex items-center gap-3">
                                 <i className="fa-solid fa-phone text-church-gold"></i>
-                                <span>+1 (508) 454-3599</span>
+                                <a href={CHURCH_CONTACT.phoneHref} className="hover:text-white transition-colors">{CHURCH_CONTACT.phoneDisplay}</a>
                             </div>
                             <div className="flex items-center gap-3">
                                 <i className="fa-solid fa-envelope text-church-gold"></i>
-                                <span>anointedworshipcenter@gmail.com</span>
+                                <a href={`mailto:${CHURCH_CONTACT.email}`} className="hover:text-white transition-colors break-all">{CHURCH_CONTACT.email}</a>
                             </div>
                         </div>
                     </div>

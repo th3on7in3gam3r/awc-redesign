@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Button } from '../../components/ui/Button';
+import { CHURCH_CONTACT } from '../../constants';
 
 const Visit: React.FC = () => {
     const scrollToForm = () => {
@@ -122,9 +123,14 @@ const Visit: React.FC = () => {
                             <p className="text-white/80 text-lg mb-8 max-w-sm">
                                 4 School St<br />Acton, MA 01720
                             </p>
-                            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-church-burgundy w-full sm:w-auto">
+                            <a
+                                href={CHURCH_CONTACT.mapsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 border-white text-white hover:bg-white hover:text-church-burgundy px-8 py-3 font-bold uppercase tracking-widest text-xs transition-colors"
+                            >
                                 Get Directions <i className="fa-solid fa-arrow-right ml-2"></i>
-                            </Button>
+                            </a>
                         </div>
                     </div>
                 </div>
