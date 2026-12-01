@@ -4,7 +4,6 @@ import { SERVICE_TIMES } from '../../constants';
 import GallerySection from '../../components/ui/GallerySection';
 import ConnectAppPromo from '../../components/ui/ConnectAppPromo';
 import { GivingModal } from '../../components/giving/GivingModal';
-import EventCountdown from '../../components/EventCountdown';
 import DailyInspiration from '../../components/ui/DailyInspiration';
 import { youtubeService, YouTubeVideo } from '../../services/youtubeService';
 
@@ -244,10 +243,24 @@ const Home: React.FC = () => {
         />
       </section>
 
-      {/* Fellowship Cookout Countdown */}
-      <section className="py-16 md:py-20 bg-white">
+      {/* Sunday worship invitation */}
+      <section aria-labelledby="sunday-worship-heading" className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <EventCountdown />
+          <div className="rounded-3xl border border-church-gold/20 bg-gradient-to-br from-church-burgundy to-black p-8 text-center shadow-xl md:p-12">
+            <h2 id="sunday-worship-heading" className="font-serif text-3xl font-bold text-white md:text-4xl">
+              Worship With Us This Sunday
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-white/75">
+              Join us at Anointed Worship Center for worship, prayer, and a message from Scripture.
+            </p>
+            <Link
+              to="/visit"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-church-gold px-6 py-3 text-sm font-semibold text-church-burgundy transition-colors hover:bg-white"
+            >
+              Plan Your Visit
+              <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
